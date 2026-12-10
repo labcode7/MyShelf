@@ -67,6 +67,10 @@
     }
     .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
     .card p { font-size: 0.94rem; color: var(--muted); }
+    .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 32px; }
+    .shots img { width: 100%; border-radius: 18px; border: 1px solid var(--border); display: block; }
+    .shot-wide { margin-top: 16px; }
+    .shot-wide img { width: 100%; border-radius: 20px; border: 1px solid var(--border); display: block; }
     footer { text-align: center; margin-top: 56px; color: var(--muted); font-size: 0.88rem; }
   </style>
 </head>
@@ -84,6 +88,18 @@
         <a class="btn btn-glass" href="https://github.com/labcode7/MyShelf">View on GitHub</a>
       </div>
     </header>
+
+    <section class="shots">
+      <img src="screenshots/01_home.jpg" alt="MyShelf Home" loading="lazy" />
+      <img src="screenshots/02_library.jpg" alt="MyShelf Local Library" loading="lazy" />
+      <img src="screenshots/03_details_movie.jpg" alt="MyShelf Movie Details" loading="lazy" />
+      <img src="screenshots/04_details_tv.jpg" alt="MyShelf TV Show Details" loading="lazy" />
+      <img src="screenshots/06_settings.jpg" alt="MyShelf Settings" loading="lazy" />
+    </section>
+
+    <section class="shot-wide">
+      <img src="screenshots/05_player_pause_landscape.jpg" alt="MyShelf Landscape Player Cinematic Pause" loading="lazy" />
+    </section>
 
     <section class="grid">
       <div class="card">

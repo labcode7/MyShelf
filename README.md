@@ -6,6 +6,22 @@ Built with **Kotlin**, **Jetpack Compose (Material 3)**, **Media3 (ExoPlayer)**,
 
 ---
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/01_home.jpg" width="18%" alt="MyShelf Home" />
+  <img src="docs/screenshots/02_library.jpg" width="18%" alt="MyShelf Local Library" />
+  <img src="docs/screenshots/03_details_movie.jpg" width="18%" alt="MyShelf Movie Details" />
+  <img src="docs/screenshots/04_details_tv.jpg" width="18%" alt="MyShelf TV Show Details" />
+  <img src="docs/screenshots/06_settings.jpg" width="18%" alt="MyShelf Settings" />
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/05_player_pause_landscape.jpg" width="82%" alt="MyShelf Landscape Player Cinematic Pause" />
+</p>
+
+---
+
 ## Highlights
 
 - **Apple-Inspired Frosted Glass UI (Light & Dark Mode):** Clean monochrome frosted surfaces that keep movie posters, wide backdrops, and cast thumbnails in full natural color.
