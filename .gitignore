@@ -1,0 +1,17 @@
+# Local & Secret Files (NEVER commit personal API keys or keystores!)
+apikeys.properties
+local.properties
+*.jks
+*.keystore
+
+# Gradle / Android Studio
+.gradle/
+build/
+app/build/
+captures/
+.navigation/
+output.json
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

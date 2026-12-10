@@ -1,0 +1,12 @@
+# Copy this file to `apikeys.properties` (ignored by git) to bundle build-time keys.
+# For public releases, leave personal keys (Gemini / OpenSubtitles / SubDL) blank
+# so users can enter their own free keys on demand.
+TMDB_API_KEY=
+GEMINI_API_KEY=
+OPENSUBTITLES_API_KEY=
+OPENSUBTITLES_USERNAME=
+OPENSUBTITLES_PASSWORD=
+SUBDL_API_KEY=
+TRAKT_CLIENT_ID=
+TRAKT_CLIENT_SECRET=
+SKIP_PROVIDER_API_KEY=

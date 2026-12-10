@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyShelf — 100% Local Cinema Player for Android</title>
+  <style>
+    :root {
+      --bg: #0A0A0A;
+      --surface: rgba(28, 28, 30, 0.78);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #FFFFFF;
+      --muted: #939397;
+      --pill-bg: #FFFFFF;
+      --pill-fg: #0A0A0A;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #F5F5F5;
+        --surface: rgba(255, 255, 255, 0.82);
+        --border: rgba(10, 10, 10, 0.12);
+        --text: #0A0A0A;
+        --muted: #5E5E5E;
+        --pill-bg: #0A0A0A;
+        --pill-fg: #FFFFFF;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 56px 20px 80px; }
+    header { text-align: center; margin-bottom: 48px; }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      backdrop-filter: blur(18px);
+    }
+    h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); letter-spacing: -0.03em; margin-bottom: 14px; }
+    .lead { max-width: 620px; margin: 0 auto 28px; color: var(--muted); font-size: 1.1rem; }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 24px; border-radius: 999px; text-decoration: none;
+      font-weight: 600; font-size: 15px; transition: transform .12s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { background: var(--pill-bg); color: var(--pill-fg); }
+    .btn-glass { background: var(--surface); color: var(--text); border: 1px solid var(--border); backdrop-filter: blur(18px); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 40px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px;
+      backdrop-filter: blur(18px);
+    }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; }
+    .card p { font-size: 0.94rem; color: var(--muted); }
+    footer { text-align: center; margin-top: 56px; color: var(--muted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="badge">100% Local • Zero Ads • Zero Media Servers</span>
+      <h1>MyShelf</h1>
+      <p class="lead">
+        Turn local movies and TV shows stored on your Android phone or SD card into a sleek,
+        Apple-inspired frosted glass cinema library — with AI subtitle sync, Trakt scrobbling, and Skip Intro.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../releases/latest">Download APK (Android)</a>
+        <a class="btn btn-glass" href="https://github.com/labcode7/MyShelf">View on GitHub</a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h3>Frosted Glass Cinema UI</h3>
+        <p>Full Light &amp; Dark Mode with natural-color posters, wide backdrops, cast pills, and YouTube trailers.</p>
+      </div>
+      <div class="card">
+        <h3>AI Subtitle Auto-Sync</h3>
+        <p>Align out-of-sync SRT subtitles to spoken local audio using Gemini AI, plus fine ±0.1s offset &amp; styling controls.</p>
+      </div>
+      <div class="card">
+        <h3>Smart Local Library</h3>
+        <p>Scan specific folders or SD card, filter by dynamic genres, and fix any match by title or IMDb link.</p>
+      </div>
+      <div class="card">
+        <h3>True Cinema Player</h3>
+        <p>Portrait &amp; Full Landscape with Orientation Lock, invisible gestures, Skip Intro/Credits, and PiP mini-player.</p>
+      </div>
+    </section>
+
+    <footer>
+      Built with Kotlin, Jetpack Compose &amp; Media3 • 100% On-Device Privacy
+    </footer>
+  </div>
+</body>
+</html>
