@@ -11,38 +11,38 @@
   <link rel="icon" type="image/jpeg" href="icon.jpg" />
   <style>
     :root {
-      --bg: #070708;
-      --bg-elevated: #111114;
-      --glass: rgba(28, 28, 32, 0.68);
-      --glass-strong: rgba(34, 34, 38, 0.84);
+      --bg: #060608;
+      --bg-elevated: #111115;
+      --glass: rgba(26, 26, 30, 0.68);
+      --glass-strong: rgba(32, 32, 38, 0.86);
       --border: rgba(255, 255, 255, 0.13);
-      --border-strong: rgba(255, 255, 255, 0.22);
+      --border-strong: rgba(255, 255, 255, 0.24);
       --text: #F8F8FA;
-      --muted: #9898A0;
+      --muted: #9A9AA4;
       --pill-bg: #FFFFFF;
       --pill-fg: #0A0A0C;
-      --glow-1: rgba(255, 255, 255, 0.07);
-      --glow-2: rgba(140, 150, 175, 0.08);
-      --shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      --glow-1: rgba(255, 255, 255, 0.08);
+      --glow-2: rgba(135, 145, 175, 0.09);
+      --shadow: 0 28px 70px rgba(0, 0, 0, 0.6);
       --radius-xl: 28px;
       --radius-lg: 20px;
       --radius-pill: 999px;
     }
 
     html[data-theme="light"] {
-      --bg: #F3F3F5;
+      --bg: #F3F3F6;
       --bg-elevated: #FFFFFF;
-      --glass: rgba(255, 255, 255, 0.72);
-      --glass-strong: rgba(255, 255, 255, 0.88);
+      --glass: rgba(255, 255, 255, 0.74);
+      --glass-strong: rgba(255, 255, 255, 0.90);
       --border: rgba(12, 12, 16, 0.10);
-      --border-strong: rgba(12, 12, 16, 0.18);
-      --text: #0C0C0E;
-      --muted: #5C5C66;
-      --pill-bg: #0C0C0E;
+      --border-strong: rgba(12, 12, 16, 0.20);
+      --text: #0B0B0E;
+      --muted: #5A5A66;
+      --pill-bg: #0B0B0E;
       --pill-fg: #FFFFFF;
       --glow-1: rgba(0, 0, 0, 0.04);
-      --glow-2: rgba(90, 100, 120, 0.06);
-      --shadow: 0 20px 50px rgba(15, 15, 25, 0.10);
+      --glow-2: rgba(90, 100, 125, 0.06);
+      --shadow: 0 22px 54px rgba(15, 15, 25, 0.10);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,7 +57,6 @@
       transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Ambient monochrome cinema glow */
     .ambient {
       position: fixed;
       inset: 0;
@@ -65,37 +64,48 @@
       z-index: -1;
       background:
         radial-gradient(60% 45% at 50% -5%, var(--glow-1), transparent 70%),
-        radial-gradient(40% 35% at 85% 30%, var(--glow-2), transparent 70%);
+        radial-gradient(45% 35% at 85% 28%, var(--glow-2), transparent 70%);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px) scale(0.985);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
     }
 
     /* Floating Glass Navbar */
     .nav-wrap {
       position: sticky;
-      top: 16px;
-      z-index: 50;
+      top: 14px;
+      z-index: 60;
       display: flex;
       justify-content: center;
       padding: 0 16px;
     }
     nav {
       width: 100%;
-      max-width: 980px;
+      max-width: 1020px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
-      padding: 10px 14px 10px 20px;
+      padding: 10px 14px 10px 22px;
       border-radius: var(--radius-pill);
       background: var(--glass-strong);
       border: 1px solid var(--border);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(26px) saturate(165%);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
     }
     .brand {
       font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
+      font-weight: 800;
+      letter-spacing: -0.03em;
       color: var(--text);
       text-decoration: none;
     }
@@ -107,39 +117,30 @@
     .nav-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 500;
       transition: color 0.2s ease;
     }
     .nav-links a:hover { color: var(--text); }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+
     .icon-btn {
-      width: 38px;
-      height: 38px;
+      width: 38px; height: 38px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--glass);
       color: var(--text);
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: inline-flex; align-items: center; justify-content: center;
       font-size: 1rem;
       transition: transform 0.15s ease, border-color 0.2s ease;
     }
     .icon-btn:hover { border-color: var(--border-strong); }
-    .icon-btn:active { transform: scale(0.93); }
+    .icon-btn:active { transform: scale(0.92); }
 
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 24px;
       border-radius: var(--radius-pill);
       text-decoration: none;
       font-weight: 600;
@@ -158,33 +159,27 @@
       backdrop-filter: blur(20px);
     }
     .btn-glass:hover { border-color: var(--border-strong); }
-    .btn-sm { padding: 8px 16px; font-size: 0.86rem; }
+    .btn-sm { padding: 8px 16px; font-size: 0.85rem; }
 
     .wrap {
-      max-width: 1060px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 44px 20px 88px;
+      padding: 40px 20px 92px;
     }
 
     /* Hero */
-    .hero {
-      text-align: center;
-      padding: 28px 0 42px;
-    }
+    .hero { text-align: center; padding: 26px 0 36px; }
     .app-icon {
-      width: 88px;
-      height: 88px;
-      border-radius: 22px;
+      width: 92px; height: 92px;
+      border-radius: 23px;
       border: 1px solid var(--border-strong);
       box-shadow: var(--shadow);
       margin-bottom: 22px;
       object-fit: cover;
     }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 15px;
       border-radius: var(--radius-pill);
       background: var(--glass);
       border: 1px solid var(--border);
@@ -195,68 +190,194 @@
       backdrop-filter: blur(18px);
     }
     .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
+      width: 7px; height: 7px; border-radius: 50%;
       background: #30D158;
-      box-shadow: 0 0 10px rgba(48, 209, 88, 0.7);
+      box-shadow: 0 0 10px rgba(48, 209, 88, 0.8);
     }
     h1 {
-      font-size: clamp(2.5rem, 6.2vw, 4.2rem);
+      font-size: clamp(2.6rem, 6.4vw, 4.4rem);
       font-weight: 800;
       letter-spacing: -0.04em;
-      line-height: 1.06;
+      line-height: 1.05;
       margin-bottom: 18px;
     }
     .lead {
-      max-width: 640px;
+      max-width: 650px;
       margin: 0 auto 28px;
       color: var(--muted);
       font-size: clamp(1rem, 2vw, 1.16rem);
     }
     .cta-row {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 12px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
       margin-bottom: 24px;
     }
     .live-stats {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      font-size: 0.85rem;
-      color: var(--muted);
+      display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      font-size: 0.84rem; color: var(--muted);
     }
     .stat-pill {
-      padding: 6px 13px;
+      padding: 6px 14px;
       border-radius: var(--radius-pill);
       background: var(--glass);
       border: 1px solid var(--border);
     }
     .stat-pill strong { color: var(--text); font-weight: 600; }
 
-    /* Interactive Stitch Showcase */
+    /* Section Headings */
     .section-head {
       text-align: center;
-      margin: 68px 0 28px;
+      margin: 80px 0 30px;
+    }
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
     .section-head h2 {
-      font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+      font-size: clamp(1.75rem, 3.8vw, 2.55rem);
       letter-spacing: -0.03em;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
     .section-head p {
       color: var(--muted);
-      max-width: 560px;
+      max-width: 600px;
       margin: 0 auto;
       font-size: 0.98rem;
     }
 
+    /* Interactive Anatomy Zoom Stage (Apple-Keynote Style) */
+    .anatomy-card {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      backdrop-filter: blur(24px);
+      box-shadow: var(--shadow);
+    }
+    .anatomy-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .anatomy-pills {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .chip {
+      padding: 8px 15px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: var(--glass);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .chip:hover { border-color: var(--border-strong); }
+    .chip.active {
+      background: var(--pill-bg);
+      color: var(--pill-fg);
+      border-color: transparent;
+    }
+
+    .zoom-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 8.8;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #0A0A0C;
+    }
+    .zoom-canvas {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-origin: center center;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .zoom-canvas img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Pulsing Hotspot Pins */
+    .hotspot {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      background: rgba(12, 12, 16, 0.78);
+      color: #FFFFFF;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+      transition: transform 0.2s ease, background 0.2s ease;
+      z-index: 5;
+    }
+    .hotspot::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.55);
+      animation: pulse 2s infinite;
+    }
+    .hotspot:hover, .hotspot.active {
+      background: #FFFFFF;
+      color: #0A0A0C;
+      transform: translate(-50%, -50%) scale(1.16);
+    }
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.45); opacity: 0; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    /* Pop-out Explanation Bar */
+    .callout-bar {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-wrap: wrap;
+      padding: 18px 22px;
+      border-radius: 18px;
+      background: var(--glass-strong);
+      border: 1px solid var(--border-strong);
+      transition: all 0.25s ease;
+    }
+    .callout-bar h3 {
+      font-size: 1.08rem;
+      margin-bottom: 4px;
+    }
+    .callout-bar p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* Portrait Phone Interactive Showcase + Magnifier */
     .showcase-shell {
       display: grid;
-      grid-template-columns: 1fr 310px;
+      grid-template-columns: 1fr 320px;
       gap: 28px;
       align-items: center;
       background: var(--glass);
@@ -266,11 +387,7 @@
       backdrop-filter: blur(24px);
       box-shadow: var(--shadow);
     }
-    .tab-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .tab-list { display: flex; flex-direction: column; gap: 10px; }
     .screen-tab {
       text-align: left;
       padding: 16px 18px;
@@ -279,96 +396,65 @@
       border: 1px solid transparent;
       color: var(--text);
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      transition: all 0.2s ease;
     }
-    .screen-tab:hover {
-      background: var(--glass);
-      border-color: var(--border);
-    }
+    .screen-tab:hover { background: var(--glass); border-color: var(--border); }
     .screen-tab.active {
       background: var(--glass-strong);
       border-color: var(--border-strong);
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
     }
-    .screen-tab h3 {
-      font-size: 1rem;
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .screen-tab p {
-      font-size: 0.88rem;
-      color: var(--muted);
-      line-height: 1.45;
-    }
+    .screen-tab h3 { font-size: 1rem; margin-bottom: 4px; }
+    .screen-tab p { font-size: 0.88rem; color: var(--muted); line-height: 1.45; }
 
     .phone-frame {
       position: relative;
-      width: 280px;
+      width: 286px;
       margin: 0 auto;
       padding: 10px;
-      border-radius: 36px;
-      background: #141417;
+      border-radius: 38px;
+      background: #141418;
       border: 2px solid var(--border-strong);
-      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
       cursor: zoom-in;
     }
-    .phone-frame img {
+    .phone-screen {
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+    }
+    .phone-screen img {
       width: 100%;
-      border-radius: 26px;
       display: block;
-      transition: opacity 0.22s ease;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
     }
-
-    /* Landscape Cinema Showcase */
-    .cinema-card {
-      margin-top: 22px;
-      background: var(--glass);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 20px;
-      backdrop-filter: blur(22px);
-      box-shadow: var(--shadow);
-    }
-    .cinema-card img {
-      width: 100%;
-      border-radius: 18px;
-      border: 1px solid var(--border);
-      display: block;
-      cursor: zoom-in;
-    }
-    .cinema-caption {
+    .phone-zoom-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      padding: 14px 6px 2px;
-      font-size: 0.92rem;
-      color: var(--muted);
+      justify-content: center;
+      gap: 6px;
+      margin-top: 12px;
     }
-    .cinema-caption strong { color: var(--text); }
 
     /* Interactive Subtitle Sandbox */
     .sandbox {
-      margin-top: 22px;
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 20px;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 22px;
       background: var(--glass);
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       padding: 24px;
       backdrop-filter: blur(22px);
+      box-shadow: var(--shadow);
     }
     .sub-stage {
       position: relative;
-      min-height: 220px;
+      min-height: 235px;
       border-radius: 18px;
       overflow: hidden;
       background:
-        linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.72)),
+        linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.74)),
         url("screenshots/05_player_pause_landscape.jpg") center/cover no-repeat;
       border: 1px solid var(--border);
       display: flex;
@@ -381,39 +467,64 @@
       text-align: center;
       padding: 6px 14px;
       border-radius: 10px;
-      transition: all 0.2s ease;
+      transition: all 0.22s ease;
       max-width: 92%;
       line-height: 1.35;
     }
-    .sub-controls {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 14px;
-    }
+    .sub-controls { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
     .sub-controls h3 { font-size: 1.15rem; }
     .sub-controls p { font-size: 0.9rem; color: var(--muted); }
-    .chip-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    /* 3-Step Flow */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
     }
-    .chip {
-      padding: 7px 14px;
-      border-radius: var(--radius-pill);
-      border: 1px solid var(--border);
+    .step-card {
       background: var(--glass);
-      color: var(--text);
-      font-size: 0.84rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      backdrop-filter: blur(18px);
     }
-    .chip.active {
+    .step-num {
+      width: 34px; height: 34px;
+      border-radius: 11px;
       background: var(--pill-bg);
       color: var(--pill-fg);
-      border-color: transparent;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
     }
+    .step-card h3 { font-size: 1.06rem; margin-bottom: 6px; }
+    .step-card p { font-size: 0.9rem; color: var(--muted); }
+
+    /* Comparison Table */
+    .compare-wrap {
+      overflow-x: auto;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 8px 20px;
+      backdrop-filter: blur(20px);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+    }
+    th, td {
+      padding: 15px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td { border-bottom: none; }
+    th { color: var(--muted); font-weight: 600; font-size: 0.84rem; text-transform: uppercase; letter-spacing: 0.05em; }
+    td.yes { color: #30D158; font-weight: 700; }
+    td.no { color: var(--muted); }
 
     /* Bento Features */
     .bento {
@@ -429,13 +540,10 @@
       backdrop-filter: blur(20px);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
-    .card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-strong);
-    }
+    .card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
     .card-tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -443,16 +551,10 @@
       margin-bottom: 10px;
     }
     .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
-    .card p { font-size: 0.92rem; color: var(--muted); }
+    .card p { font-size: 0.91rem; color: var(--muted); }
 
     /* FAQ */
-    .faq {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 780px;
-      margin: 0 auto;
-    }
+    .faq { display: flex; flex-direction: column; gap: 10px; max-width: 780px; margin: 0 auto; }
     details {
       background: var(--glass);
       border: 1px solid var(--border);
@@ -464,22 +566,15 @@
       font-weight: 600;
       cursor: pointer;
       list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: flex; justify-content: space-between; align-items: center;
     }
     summary::after { content: "+"; font-size: 1.2rem; color: var(--muted); }
     details[open] summary::after { content: "−"; }
-    details p {
-      margin-top: 10px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
+    details p { margin-top: 10px; font-size: 0.92rem; color: var(--muted); }
 
-    /* Footer */
     footer {
       text-align: center;
-      margin-top: 72px;
+      margin-top: 76px;
       padding-top: 28px;
       border-top: 1px solid var(--border);
       color: var(--muted);
@@ -492,8 +587,8 @@
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: rgba(0, 0, 0, 0.86);
-      backdrop-filter: blur(12px);
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(14px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -505,15 +600,14 @@
       max-width: 94vw;
       max-height: 90vh;
       border-radius: 18px;
-      border: 1px solid rgba(255,255,255,0.2);
-      box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+      border: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.75);
     }
 
     @media (max-width: 860px) {
       .nav-links { display: none; }
-      .showcase-shell { grid-template-columns: 1fr; padding: 20px; }
-      .sandbox { grid-template-columns: 1fr; }
-      .bento { grid-template-columns: 1fr; }
+      .showcase-shell, .sandbox, .steps, .bento { grid-template-columns: 1fr; }
+      .zoom-viewport { aspect-ratio: 16 / 10; }
     }
   </style>
 </head>
@@ -524,7 +618,8 @@
     <nav>
       <a class="brand" href="#">MyShelf</a>
       <div class="nav-links">
-        <a href="#preview">Interface</a>
+        <a href="#anatomy">Zoom Tour</a>
+        <a href="#preview">Screens</a>
         <a href="#subtitles">Subtitles</a>
         <a href="#features">Features</a>
         <a href="#faq">FAQ</a>
@@ -537,7 +632,8 @@
   </div>
 
   <div class="wrap">
-    <section class="hero">
+    <!-- Hero -->
+    <section class="hero reveal visible">
       <img class="app-icon" src="icon.jpg" alt="MyShelf App Icon" />
       <div>
         <span class="eyebrow"><span class="dot"></span> 100% Local • Zero Ads • Zero Media Servers</span>
@@ -560,56 +656,98 @@
       </div>
     </section>
 
-    <!-- Interactive Stitch UI Showcase -->
-    <div class="section-head" id="preview">
-      <h2>Designed with Frosted Glass Precision</h2>
-      <p>Click any screen below to explore the real MyShelf interface — or click the phone to inspect full resolution.</p>
+    <!-- Interactive Zoom-In Anatomy Tour -->
+    <div class="section-head reveal" id="anatomy">
+      <span class="section-kicker">Interactive Deep-Dive</span>
+      <h2>Zoom Into Every Detail of the Player</h2>
+      <p>Click any numbered pin or pill below to zoom directly into that part of the real MyShelf player and see how it works.</p>
     </div>
 
-    <section class="showcase-shell">
+    <section class="anatomy-card reveal">
+      <div class="anatomy-toolbar">
+        <div class="anatomy-pills" id="anatomyPills">
+          <button class="chip active" data-spot="reset">Full View</button>
+          <button class="chip" data-spot="1">1. Orientation Lock</button>
+          <button class="chip" data-spot="2">2. Cinematic Pause</button>
+          <button class="chip" data-spot="3">3. Gemini AI Auto-Sync</button>
+          <button class="chip" data-spot="4">4. Compact Seek &amp; Speed</button>
+        </div>
+        <button class="btn btn-glass btn-sm" id="anatomyZoomFull">Open Fullscreen ↗</button>
+      </div>
+
+      <div class="zoom-viewport">
+        <div class="zoom-canvas" id="zoomCanvas">
+          <img src="screenshots/05_player_pause_landscape.jpg" alt="MyShelf Landscape Player Anatomy" />
+          <button class="hotspot" data-spot="1" style="left: 91%; top: 13%;" title="Orientation Lock">1</button>
+          <button class="hotspot" data-spot="2" style="left: 34%; top: 48%;" title="Cinematic Pause">2</button>
+          <button class="hotspot" data-spot="3" style="left: 11%; top: 89%;" title="AI Auto-Sync">3</button>
+          <button class="hotspot" data-spot="4" style="left: 78%; top: 89%;" title="Compact Seek & Speed">4</button>
+        </div>
+      </div>
+
+      <div class="callout-bar" id="calloutBar">
+        <div>
+          <h3 id="calloutTitle">Full-Bleed Landscape Cinema Player</h3>
+          <p id="calloutDesc">Tap any numbered pin above to zoom straight into MyShelf's Orientation Lock, Cinematic Pause artwork, Gemini AI Subtitle Auto-Sync, or compact bottom timeline controls.</p>
+        </div>
+        <button class="btn btn-glass btn-sm" id="resetZoomBtn">Reset Zoom</button>
+      </div>
+    </section>
+
+    <!-- Interactive Portrait Phone Showcase with Region Zoom -->
+    <div class="section-head reveal" id="preview">
+      <span class="section-kicker">Frosted Glass Architecture</span>
+      <h2>Explore Every Screen — Up Close</h2>
+      <p>Switch between all 5 core screens on the left, then use the zoom buttons under the phone to inspect the header, details, or dock.</p>
+    </div>
+
+    <section class="showcase-shell reveal">
       <div class="tab-list" id="screenTabs">
         <button class="screen-tab active" data-src="screenshots/01_home.jpg" data-alt="MyShelf Home">
           <h3>01. Home Showcase</h3>
-          <p>Full-bleed hero banner, Movies &amp; TV Shows shelves, delicate Continue Watching bar, and floating 3-tab dock.</p>
+          <p>Typography-only MyShelf header, full-color hero banner, Movies &amp; TV Shows shelves, delicate Continue Watching bar, and floating 3-tab dock.</p>
         </button>
         <button class="screen-tab" data-src="screenshots/02_library.jpg" data-alt="MyShelf Local Library">
           <h3>02. Smart Local Library</h3>
-          <p>Fast off-main-thread scanning, SAF folder picker, and dynamic genre chips that hide empty categories automatically.</p>
+          <p>Fast asynchronous scanning, SAF folder picker, and dynamic genre chips (`Drama`, `Action`, etc.) that automatically hide empty categories.</p>
         </button>
         <button class="screen-tab" data-src="screenshots/03_details_movie.jpg" data-alt="MyShelf Movie Details">
           <h3>03. Movie Details &amp; Fix Match</h3>
-          <p>Wide backdrop artwork, IMDb &amp; Rotten Tomatoes ratings, YouTube trailers, cast pills, and Fix Match by title or IMDb link.</p>
+          <p>Dedicated wide backdrop cover, IMDb &amp; Rotten Tomatoes ratings, playable YouTube trailer card, cast pills, and Fix Match by title or IMDb link.</p>
         </button>
         <button class="screen-tab" data-src="screenshots/04_details_tv.jpg" data-alt="MyShelf TV Show Details">
           <h3>04. Netflix-Style Seasons &amp; Episodes</h3>
-          <p>Automatic S01E01 grouping with season pills, local episode status, and Trakt watched indicators.</p>
+          <p>Automatic `S01E01` grouping with season pills, local episode badges, and real-time Trakt watched status.</p>
         </button>
         <button class="screen-tab" data-src="screenshots/06_settings.jpg" data-alt="MyShelf Settings">
           <h3>05. Clean Local-First Settings</h3>
-          <p>Scan Selected Folders Only, Light/Dark/System theme, frosted glass intensity, subtitles, Skip Intro, and Trakt PKCE.</p>
+          <p>Scan Selected Folders Only, Light/Dark/System theme, frosted glass intensity, subtitles, Skip Intro, and Trakt PKCE — zero cluttered API fields.</p>
         </button>
       </div>
 
-      <div class="phone-frame" id="phoneFrame" title="Click to zoom">
-        <img id="phoneImg" src="screenshots/01_home.jpg" alt="MyShelf Home" />
+      <div>
+        <div class="phone-frame" id="phoneFrame" title="Click to open full resolution">
+          <div class="phone-screen">
+            <img id="phoneImg" src="screenshots/01_home.jpg" alt="MyShelf Home" />
+          </div>
+        </div>
+        <div class="phone-zoom-row" id="phoneZoomRow">
+          <button class="chip active" data-pz="full">Full</button>
+          <button class="chip" data-pz="top">Zoom Top</button>
+          <button class="chip" data-pz="mid">Zoom Mid</button>
+          <button class="chip" data-pz="bot">Zoom Bottom</button>
+        </div>
       </div>
     </section>
 
-    <section class="cinema-card">
-      <img id="landscapeImg" src="screenshots/05_player_pause_landscape.jpg" alt="MyShelf Landscape Player Cinematic Pause" loading="lazy" />
-      <div class="cinema-caption">
-        <span><strong>Full Landscape Cinematic Pause</strong> — Real scene backdrop, poster, synopsis, Orientation Lock, AI Sync, and compact seek bar.</span>
-        <span>Click image to zoom ↗</span>
-      </div>
-    </section>
-
-    <!-- Interactive Subtitle Edit Preview -->
-    <div class="section-head" id="subtitles">
+    <!-- Interactive Subtitle Edit Sandbox -->
+    <div class="section-head reveal" id="subtitles">
+      <span class="section-kicker">Try It Live</span>
       <h2>Subtitles That Never Fight the Player</h2>
-      <p>Try MyShelf's stroke-free mobile subtitle controls right here — subtitles also lift automatically above controls and pause bars.</p>
+      <p>Test MyShelf's stroke-free mobile subtitle controls right here — subtitles also lift automatically above controls and pause bars.</p>
     </div>
 
-    <section class="sandbox">
+    <section class="sandbox reveal">
       <div class="sub-stage">
         <div class="sub-preview" id="subPreview" style="color: #FFFFFF; font-size: 18px; background: rgba(0,0,0,0.62); transform: translateY(0px);">
           "Every story deserves a quiet room and a great screen."
@@ -627,7 +765,7 @@
           </div>
         </div>
         <div>
-          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">Background Box &amp; Position</div>
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:6px;">Background Box &amp; Auto-Lift</div>
           <div class="chip-row">
             <button class="chip active" id="boxToggle">Dark Box: ON</button>
             <button class="chip" id="posToggle">Lift Above Controls: OFF</button>
@@ -636,13 +774,88 @@
       </div>
     </section>
 
-    <!-- Bento Features -->
-    <div class="section-head" id="features">
-      <h2>Built for Real Offline Libraries</h2>
-      <p>Everything you need for local movies and TV shows — nothing you don't.</p>
+    <!-- 3-Step Flow -->
+    <div class="section-head reveal">
+      <span class="section-kicker">How It Works</span>
+      <h2>From Raw Files to Cinema in 10 Seconds</h2>
     </div>
 
-    <section class="bento">
+    <section class="steps reveal">
+      <div class="step-card">
+        <span class="step-num">1</span>
+        <h3>Pick Your Local Folders</h3>
+        <p>Scan your device or choose specific folders on internal storage / SD card — random camera &amp; WhatsApp clips stay out.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">2</span>
+        <h3>Auto-Match &amp; Cache Locally</h3>
+        <p>MyShelf parses filenames (`S02E03`, 4K HDR), fetches high-res posters, wide backdrops, ratings &amp; trailers, and caches everything in Room.</p>
+      </div>
+      <div class="step-card">
+        <span class="step-num">3</span>
+        <h3>Watch Offline Like Cinema</h3>
+        <p>Enjoy gesture controls, Orientation Lock, AI-synced subtitles, Skip Intro/Credits, PiP mini-player, and Trakt scrobbling.</p>
+      </div>
+    </section>
+
+    <!-- Comparison -->
+    <div class="section-head reveal">
+      <span class="section-kicker">Why Switch</span>
+      <h2>MyShelf vs. The Rest</h2>
+    </div>
+
+    <section class="compare-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Capability</th>
+            <th>MyShelf</th>
+            <th>Plex / Jellyfin</th>
+            <th>Plain Local Players</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Works 100% on-device (Zero server setup)</td>
+            <td class="yes">✓ Yes</td>
+            <td class="no">✗ Needs server</td>
+            <td class="yes">✓ Yes</td>
+          </tr>
+          <tr>
+            <td>Netflix / Apple TV cinema posters &amp; backdrops</td>
+            <td class="yes">✓ Yes</td>
+            <td class="yes">✓ Yes</td>
+            <td class="no">✗ Folder list only</td>
+          </tr>
+          <tr>
+            <td>Gemini AI Subtitle Auto-Sync (drift &amp; offset)</td>
+            <td class="yes">✓ Built-in</td>
+            <td class="no">✗ No</td>
+            <td class="no">✗ Manual only</td>
+          </tr>
+          <tr>
+            <td>Skip Intro / Credits + Trakt PKCE Scrobbling</td>
+            <td class="yes">✓ Built-in</td>
+            <td class="no">Paid / Plugin</td>
+            <td class="no">✗ No</td>
+          </tr>
+          <tr>
+            <td>Zero Ads &amp; Zero Tracking</td>
+            <td class="yes">✓ 100% Free</td>
+            <td class="no">Freemium / Pass</td>
+            <td class="no">Often ad-supported</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Bento Features -->
+    <div class="section-head reveal" id="features">
+      <span class="section-kicker">Under The Hood</span>
+      <h2>Built for Real Offline Libraries</h2>
+    </div>
+
+    <section class="bento reveal">
       <div class="card">
         <span class="card-tag">01 • Local First</span>
         <h3>Zero Servers, Zero Ads</h3>
@@ -676,11 +889,11 @@
     </section>
 
     <!-- FAQ -->
-    <div class="section-head" id="faq">
+    <div class="section-head reveal" id="faq">
       <h2>Frequently Asked Questions</h2>
     </div>
 
-    <section class="faq">
+    <section class="faq reveal">
       <details open>
         <summary>Does MyShelf require Plex, Jellyfin, or an internet connection?</summary>
         <p>No. MyShelf is 100% local-only. You only need internet briefly if you want TMDb artwork/ratings, subtitle downloads, or Trakt scrobbling — everything is cached locally in Room for offline browsing.</p>
@@ -711,7 +924,13 @@
   </div>
 
   <script>
-    // Theme toggle (Dark / Light)
+    // Scroll Reveal Observer
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // Theme toggle
     const htmlEl = document.documentElement;
     const themeBtn = document.getElementById('themeToggle');
     themeBtn.addEventListener('click', () => {
@@ -720,12 +939,76 @@
       themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
     });
 
-    // Interactive screen switcher
+    // Interactive Anatomy Zoom-In Hotspots
+    const zoomCanvas = document.getElementById('zoomCanvas');
+    const calloutTitle = document.getElementById('calloutTitle');
+    const calloutDesc = document.getElementById('calloutDesc');
+    const spots = {
+      reset: {
+        origin: '50% 50%', scale: 1,
+        title: 'Full-Bleed Landscape Cinema Player',
+        desc: 'Tap any numbered pin above to zoom straight into MyShelf\'s Orientation Lock, Cinematic Pause artwork, Gemini AI Subtitle Auto-Sync, or compact bottom timeline controls.'
+      },
+      '1': {
+        origin: '92% 12%', scale: 2.35,
+        title: '1. Orientation Lock Toggle',
+        desc: 'Switch between Auto rotation and Locked Landscape/Portrait with one tap — preventing accidental screen flips while watching in bed.'
+      },
+      '2': {
+        origin: '32% 48%', scale: 1.95,
+        title: '2. Full-Bleed Cinematic Pause Overlay',
+        desc: 'Pausing reveals the real episode/movie backdrop, crisp poster, episode title, synopsis, and a glass Resume button — without hiding the timeline.'
+      },
+      '3': {
+        origin: '14% 92%', scale: 2.35,
+        title: '3. Gemini AI Subtitle Auto-Sync',
+        desc: 'Out-of-sync SRT? Tap AI Sync to align spoken dialogue timestamps to your local audio track (fixing both constant offsets and non-linear drift) with one-tap Revert.'
+      },
+      '4': {
+        origin: '80% 92%', scale: 2.25,
+        title: '4. Compact Seek Bar, Speed & Aspect Ratio',
+        desc: 'Scrub to any minute even while paused, adjust playback speed (0.5x–2.0x), and switch film aspect ratios while subtitles automatically lift clear above the bar.'
+      }
+    };
+
+    function focusSpot(key) {
+      const s = spots[key] || spots.reset;
+      zoomCanvas.style.transformOrigin = s.origin;
+      zoomCanvas.style.transform = `scale(${s.scale})`;
+      calloutTitle.textContent = s.title;
+      calloutDesc.textContent = s.desc;
+      document.querySelectorAll('#anatomyPills .chip').forEach(c => c.classList.toggle('active', c.dataset.spot === key));
+      document.querySelectorAll('.hotspot').forEach(h => h.classList.toggle('active', h.dataset.spot === key));
+    }
+
+    document.querySelectorAll('#anatomyPills .chip, .hotspot').forEach(el => {
+      el.addEventListener('click', () => focusSpot(el.dataset.spot));
+    });
+    document.getElementById('resetZoomBtn').addEventListener('click', () => focusSpot('reset'));
+
+    // Portrait Phone Screen Switcher + Region Zoom
     const phoneImg = document.getElementById('phoneImg');
+    const pzMap = {
+      full: { origin: '50% 50%', scale: 1 },
+      top:  { origin: '50% 8%',  scale: 1.85 },
+      mid:  { origin: '50% 50%', scale: 1.85 },
+      bot:  { origin: '50% 92%', scale: 1.85 }
+    };
+    function setPhoneZoom(key) {
+      const z = pzMap[key] || pzMap.full;
+      phoneImg.style.transformOrigin = z.origin;
+      phoneImg.style.transform = `scale(${z.scale})`;
+      document.querySelectorAll('#phoneZoomRow .chip').forEach(c => c.classList.toggle('active', c.dataset.pz === key));
+    }
+    document.querySelectorAll('#phoneZoomRow .chip').forEach(c => {
+      c.addEventListener('click', () => setPhoneZoom(c.dataset.pz));
+    });
+
     document.querySelectorAll('.screen-tab').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.screen-tab').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+        setPhoneZoom('full');
         phoneImg.style.opacity = '0.35';
         setTimeout(() => {
           phoneImg.src = btn.dataset.src;
@@ -735,7 +1018,7 @@
       });
     });
 
-    // Lightbox zoom
+    // Lightbox
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
     function openLightbox(src, alt) {
@@ -744,13 +1027,12 @@
       lightbox.classList.add('open');
     }
     document.getElementById('phoneFrame').addEventListener('click', () => openLightbox(phoneImg.src, phoneImg.alt));
-    document.getElementById('landscapeImg').addEventListener('click', e => openLightbox(e.target.src, e.target.alt));
+    document.getElementById('anatomyZoomFull').addEventListener('click', () => openLightbox('screenshots/05_player_pause_landscape.jpg', 'MyShelf Landscape Player'));
     lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
 
-    // Interactive Subtitle Sandbox
+    // Subtitle Sandbox
     const subPreview = document.getElementById('subPreview');
-    let boxOn = true;
-    let lifted = false;
+    let boxOn = true, lifted = false;
     document.querySelectorAll('#colorChips .chip').forEach(chip => {
       chip.addEventListener('click', () => {
         document.querySelectorAll('#colorChips .chip').forEach(c => c.classList.remove('active'));
@@ -774,7 +1056,7 @@
       subPreview.style.transform = lifted ? 'translateY(-48px)' : 'translateY(0px)';
     });
 
-    // Live GitHub Release Stats (version, download count, APK size)
+    // Live GitHub Release Stats
     fetch('https://api.github.com/repos/labcode7/MyShelf/releases/latest')
       .then(r => r.ok ? r.json() : null)
       .then(data => {
