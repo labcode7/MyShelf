@@ -58,7 +58,8 @@ jobs:
           fi
           APKSIGNER="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)"
           "$APKSIGNER" verify --print-certs "$APK"
-          FP="$("$APKSIGNER" verify --print-certs "$APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+          FP_HEX="$("$APKSIGNER" verify --print-certs "$APK" | sed -n 's/.*SHA-256 digest: *//p' | head -n 1 | tr 'a-f' 'A-F')"
+          FP="$(echo "$FP_HEX" | sed 's/\(..\)/\1:/g; s/:$//')"
           if [ -z "$FP" ]; then
             echo "Could not read the signing certificate fingerprint." >&2
             exit 1
