@@ -1,0 +1,92 @@
+name: Release APK
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Version tag to build and release, for example v1.1.1'
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Restore release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_BASE64:-}" ]; then
+            echo "The KEYSTORE_BASE64 secret is not set." >&2
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/signing"
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/signing/myshelf-release.jks"
+          echo "keystore bytes: $(wc -c < "$RUNNER_TEMP/signing/myshelf-release.jks")"
+      - name: Build signed release APK
+        env:
+          RELEASE_KEYSTORE_FILE: ${{ runner.temp }}/signing/myshelf-release.jks
+          RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          chmod +x ./gradlew
+          ./gradlew --no-daemon assembleRelease
+      - name: Check the signature
+        id: verify
+        run: |
+          set -euo pipefail
+          TAG="${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          APK="app/build/outputs/apk/release/app-release.apk"
+          if [ ! -f "$APK" ]; then
+            echo "No signed APK at $APK. Output tree:" >&2
+            find app/build/outputs -name '*.apk' >&2 || true
+            exit 1
+          fi
+          APKSIGNER="$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -n 1)"
+          "$APKSIGNER" verify --print-certs "$APK"
+          FP="$("$APKSIGNER" verify --print-certs "$APK" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p')"
+          if [ -z "$FP" ]; then
+            echo "Could not read the signing certificate fingerprint." >&2
+            exit 1
+          fi
+          echo "fingerprint=$FP" >> "$GITHUB_OUTPUT"
+          ASSET="MyShelf-${TAG}-public.apk"
+          cp "$APK" "$ASSET"
+          echo "asset=$ASSET" >> "$GITHUB_OUTPUT"
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.verify.outputs.tag }}
+          ASSET: ${{ steps.verify.outputs.asset }}
+          FP: ${{ steps.verify.outputs.fingerprint }}
+        run: |
+          set -euo pipefail
+          {
+            echo "MyShelf ${TAG#v} (versionCode 3)"
+            echo ""
+            echo "Same app as 1.1.0, now built and signed with MyShelf's real release key."
+            echo ""
+            echo "1.1.0 was signed with a temporary debug key, so this build cannot install over it. Uninstall 1.1.0 once, then install this. Every update after this one installs over the previous version normally."
+            echo ""
+            echo "SHA-256 signing certificate fingerprint: ${FP}"
+          } > "$RUNNER_TEMP/notes.md"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$ASSET" --clobber
+          else
+            gh release create "$TAG" "$ASSET" --target "$GITHUB_SHA" --title "MyShelf $TAG" --notes-file "$RUNNER_TEMP/notes.md"
+          fi
+          gh release view "$TAG" --json tagName,assets --jq '{tag: .tagName, assets: [.assets[] | {name, size, url: .url}]}'
