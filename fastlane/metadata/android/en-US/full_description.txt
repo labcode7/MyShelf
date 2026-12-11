@@ -1,0 +1,25 @@
+MyShelf turns the movies and TV shows already sitting on your phone or SD card into a proper library. It plays local files only: no server, no streaming account, nothing to set up. No ads, no analytics, no tracking.
+
+WHAT IT DOES
+
+- Finds videos in internal storage, on an SD card, or in folders you pick yourself, and plays them straight from the device
+- Matches file names to posters, backdrops, cast and trailers, and lets you fix a wrong match by title, year or IMDb ID
+- Season and episode browsing for TV shows, with genre filters
+- Frosted glass interface in light and dark mode, in the spirit of Apple TV
+- Portrait and landscape playback, orientation lock, brightness and volume gestures, hold for 2x speed, picture in picture
+- Subtitle search from several sources, plus subtitle styling for size, position, background and color
+- Subtitle auto-sync: when a subtitle file runs out of step with the audio, MyShelf can ask Gemini to line it up, including drift that changes as the film goes on
+- Skip intro and skip credits from community timestamps, with an optional AI fallback
+- Trakt scrobbling: keep track of what you watched and sync it when you are back online
+- Metadata, subtitles and skip times are cached on the phone
+
+OPTIONAL ONLINE FEATURES
+
+MyShelf works with no internet connection at all. A few extras are off until you turn them on: metadata and trailers from TMDb, subtitle search from OpenSubtitles or SubDL, Gemini subtitle sync and AI skip timestamps, and Trakt scrobbling. These need a connection, and the ones that use a third-party service need your own free API key from that service, entered in Settings. The public build ships with no bundled keys, so each person brings their own. If you leave the extras off, nothing leaves your phone.
+
+PERMISSIONS
+
+- Video and photo access: to find the video files on your device
+- Internet: only for the optional features above
+
+Requires Android 8.0 or newer. Free and open source, MIT licensed.
