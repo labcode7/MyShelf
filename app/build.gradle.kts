@@ -34,6 +34,14 @@ fun resolveBundledSecret(key: String): String {
     return "\"$escaped\""
 }
 
+// Release signing: read the keystore from the environment so CI can sign a release
+// without the keystore ever being committed. Without RELEASE_KEYSTORE_FILE the
+// release build stays unsigned and debug builds are unaffected.
+val releaseKeystoreFile = System.getenv("RELEASE_KEYSTORE_FILE")
+    ?.takeIf { it.isNotBlank() }
+    ?.let { file(it) }
+val hasReleaseKeystore = releaseKeystoreFile?.exists() == true
+
 android {
     namespace = "com.localcine.player"
     compileSdk = 36
@@ -62,6 +70,17 @@ android {
         localeFilters += listOf("en", "ar")
     }
 
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            create("release") {
+                storeFile = releaseKeystoreFile
+                storePassword = System.getenv("RELEASE_STORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -70,6 +89,9 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            if (hasReleaseKeystore) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 
