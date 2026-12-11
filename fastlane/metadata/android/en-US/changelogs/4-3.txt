@@ -1,0 +1,5 @@
+1.1.1 has no new features in the app itself.
+
+This release prepares MyShelf for F-Droid: the project now has an MIT license file, the store metadata and screenshots are in the repository, and the version is bumped so the store listing has a matching build.
+
+If you are already on 1.1.0, nothing changes for you.
