@@ -643,14 +643,14 @@
         MyShelf turns movies and TV shows stored on your Android phone or SD card into an Apple-inspired frosted glass library — with Gemini AI subtitle sync, Skip Intro, and Trakt scrobbling.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" id="heroDownloadBtn" href="https://github.com/labcode7/MyShelf/releases/latest">
+        <a class="btn btn-primary" id="heroDownloadBtn" href="https://github.com/labcode7/MyShelf/releases/download/v1.1.1/MyShelf-v1.1.1-public.apk">
           Download APK (Android 8.0+)
         </a>
         <a class="btn btn-glass" href="https://github.com/labcode7/MyShelf">View on GitHub</a>
       </div>
       <div class="live-stats">
-        <span class="stat-pill">Version: <strong id="statVersion">v1.1.0</strong></span>
-        <span class="stat-pill">Downloads: <strong id="statDownloads">—</strong></span>
+        <span class="stat-pill">Version: <strong id="statVersion">v1.1.1</strong></span>
+        <span class="stat-pill" id="downloadsStat" hidden>Downloads: <strong id="statDownloads"></strong></span>
         <span class="stat-pill">APK Size: <strong id="statSize">25.9 MB</strong></span>
         <span class="stat-pill">Privacy: <strong>100% On-Device</strong></span>
       </div>
@@ -1065,6 +1065,7 @@
         const apk = (data.assets || []).find(a => a.name.endsWith('.apk'));
         if (apk) {
           document.getElementById('statDownloads').textContent = apk.download_count.toLocaleString();
+          document.getElementById('downloadsStat').hidden = false;
           document.getElementById('statSize').textContent = (apk.size / (1024 * 1024)).toFixed(1) + ' MB';
           document.getElementById('heroDownloadBtn').href = apk.browser_download_url;
         }
